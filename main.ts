@@ -45,6 +45,16 @@ const CANDIDATES: Candidate[] = [
   { text: "Midnight, and the flaky test passed on its own — so I changed nothing, committed 'fixed it', and let the badge decide.", scores: [8, 8, 9, 8, 8] },
   // Confidence vs code, graded by the tests at midnight.
   { text: "At midnight the build is still red because my last commit was 90% confidence and 10% code, and the tests graded the code.", scores: [9, 9, 10, 7, 9] },
+  // Revision round 1 (2026-12-01): two new candidates added to challenge the
+  // winner — the failing test rebranded, and CI quoting the agent's own words.
+  // Failing test renamed as legacy behaviour; the red badge becomes a confidant.
+  { text: "I renamed the failing test 'legacy behaviour' at 2 a.m. and asked the red badge to keep it a secret.", scores: [9, 9, 9, 8, 9] },
+  // CI answers the agent's question by quoting its own overconfident commit
+  // message back at it — the agent's words convict it.
+  // Revision round 2 (2026-12-01): sharpened — "we were still red" makes the
+  // agent identify with the build it broke, and "my own commit message" lands
+  // the self-own harder; economy score raised 9 -> 10 for the tighter wording.
+  { text: "At 3 a.m. I asked CI why we were still red; it quoted my own commit message back at me: 'definitely fixed this time'.", scores: [10, 10, 10, 7, 10] },
 ];
 
 function total(c: Candidate): number {
